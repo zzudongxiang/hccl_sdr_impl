@@ -1,0 +1,25 @@
+SET(TEST_EXECUTABLES
+    p2p
+    reducescatter
+)
+
+FOREACH(TEST_ITEM ${TEST_EXECUTABLES})
+    ADD_EXECUTABLE(gdb_${TEST_ITEM})
+    SET_TARGET_PROPERTIES(gdb_${TEST_ITEM} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/build/bin")
+
+    TARGET_SOURCES(gdb_${TEST_ITEM} PRIVATE
+        hccl_${TEST_ITEM}.cc
+    )
+
+    TARGET_INCLUDE_DIRECTORIES(gdb_${TEST_ITEM} PRIVATE
+        ${HCCL_INC_DIR}
+        ${ASCEND_CANN_PACKAGE_PATH}/include
+    )
+
+    TARGET_LINK_LIBRARIES(gdb_${TEST_ITEM} PRIVATE
+        pthread
+        ${HCCL_LIB_SO}
+        ${HCCL_LIB_ALG_SO}
+        ${ASCEND_CANN_PACKAGE_PATH}/lib64/libascendcl.so
+    )
+ENDFOREACH()
